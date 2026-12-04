@@ -1,0 +1,10 @@
+config/config.php
+config/config.*.php
+!config/config.example.php
+/storage/sessions/*
+!/storage/sessions/.gitkeep
+/storage/uploads/**/*
+!/storage/uploads/food/.gitkeep
+*.log
+.env
+*.sqlite
