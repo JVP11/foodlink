@@ -1,0 +1,54 @@
+name: Publish reviewed archive
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-reviewed.yml']
+permissions:
+  contents: write
+concurrency:
+  group: import-reviewed
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact reviewed archive and import files
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, zipfile, stat
+          archive=pathlib.Path("foodlink-recovered-repository.zip")
+          assert hashlib.sha256(archive.read_bytes()).hexdigest()=="8b5c65600652a6942c6e65214774dc2b532f67cc7996c9bb2172400307e400e0", "Archive differs from reviewed local copy"
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              assert sum(i.file_size for i in z.infolist()) < 20_000_000
+              for i in z.infolist():
+                  p=pathlib.PurePosixPath(i.filename)
+                  assert not p.is_absolute() and ".." not in p.parts
+                  assert p.parts[0]=="foodlink"
+                  if i.is_dir(): continue
+                  assert not stat.S_ISLNK(i.external_attr >> 16)
+                  parts=p.parts[1:]
+                  assert parts and ".git" not in parts
+                  if parts[0]==".github": continue
+                  target=pathlib.Path(*parts)
+                  assert not target.is_symlink() and not any(parent.is_symlink() for parent in target.parents)
+                  data=z.read(i)
+                  if target.exists() and target.read_bytes()!=data and str(target) not in ("README.md","docs/RECOVERY.md",".gitignore"):
+                      raise RuntimeError(f"Refusing to overwrite changed source: {target}")
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  target.write_bytes(data)
+          PY
+      - name: Validate import
+        run: |
+          find . -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Publish extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Import reviewed project source and documentation"
+          git push origin HEAD:main
