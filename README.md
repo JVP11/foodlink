@@ -4,7 +4,7 @@
 
 A full-stack academic project connecting providers, receivers and administrators through food listings, reservations, collections and moderation workflows.
 
-> Repository staging: this project was recovered from a truncated ZIP archive. The original root public and setup pages were missing. The recovered source and read-only reconstruction are prepared locally; full upload is pending.
+> Partial source publication: the original archive was truncated, and its root public and setup pages were missing. Three original shared PHP modules (database connection, validation and CSRF), diagram sources and ignore rules are published. Full recovered application source and its reconstructed preview remain in the prepared distribution. This repository cannot yet be run as the original application.
 
 ## System architecture
 
