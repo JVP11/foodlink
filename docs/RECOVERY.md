@@ -1,0 +1,4 @@
+# Archive recovery record
+The uploaded ZIP lacks its central directory and ends inside a compressed upload image. A local-header recovery verified CRC and size for 202 complete entries (including directories). The original root public pages, setup pages and any files after the truncated entry could not be recovered. Recovered PHP modules and schema are retained. The last damaged image was not included. `recovery-preview.php` was newly constructed using recovered branding/assets and is deliberately read-only. The screenshot is a browser render of that reconstruction, not a database-backed dashboard.
+
+Live and alternate config files, populated SQL dump and uploaded data were excluded from this package; the alternate hosting import was also excluded. Review image redistribution rights and all source for sensitive information before making a public repository. Do not deploy this recovered tree as a complete application.
