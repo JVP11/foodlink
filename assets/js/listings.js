@@ -1,0 +1,11 @@
+(() => {
+  const forms = document.querySelectorAll("[data-confirm]");
+  forms.forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      const message = form.getAttribute("data-confirm") || "Are you sure?";
+      if (!window.confirm(message)) {
+        event.preventDefault();
+      }
+    });
+  });
+})();

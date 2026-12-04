@@ -1,0 +1,180 @@
+.dash-shell {
+  display: grid;
+  min-height: calc(100vh - var(--nav-height));
+}
+
+@media (min-width: 980px) {
+  .dash-shell {
+    grid-template-columns: 260px 1fr;
+  }
+}
+
+.dash-sidebar {
+  background: var(--color-deep);
+  color: rgba(247, 248, 250, 0.75);
+  padding: 1.5rem 1.1rem;
+  border-right: 1px solid rgba(247, 248, 250, 0.1);
+}
+
+.dash-sidebar h2 {
+  color: var(--text-inverse);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  margin: 0 0 1.25rem;
+  padding: 0 0.5rem;
+}
+
+.dash-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.dash-nav a {
+  display: block;
+  padding: 0.75rem 0.8rem;
+  border-radius: var(--radius-md);
+  color: inherit;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  transition: background var(--transition), color var(--transition), padding-left var(--transition);
+}
+
+.dash-nav a:hover,
+.dash-nav a.is-active {
+  background: rgba(196, 163, 90, 0.16);
+  color: var(--color-lime);
+  padding-left: 1rem;
+}
+
+.dash-main {
+  padding: 1.75rem 1.25rem 3rem;
+}
+
+@media (min-width: 980px) {
+  .dash-main {
+    padding: 2rem 2rem 3.5rem;
+  }
+}
+
+.dash-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 1.75rem;
+}
+
+.dash-header h1 {
+  margin-bottom: 0.35rem;
+}
+
+.dash-header p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.dash-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.dash-card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.activity-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.activity-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.95rem;
+}
+
+.activity-list li:last-child {
+  border-bottom: 0;
+}
+
+.activity-list time {
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.notif-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.2rem;
+  height: 1.2rem;
+  padding: 0 0.3rem;
+  border-radius: 0;
+  background: var(--color-lime);
+  color: var(--color-deep);
+  font-size: 0.68rem;
+  font-weight: 700;
+  margin-left: 0.35rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.55rem;
+  border-radius: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.status-available,
+.status-accepted,
+.status-collected,
+.status-verified,
+.status-paid,
+.status-completed {
+  background: rgba(6, 118, 71, 0.12);
+  color: var(--color-success);
+}
+
+.status-requested,
+.status-pending,
+.status-enquiry,
+.status-draft {
+  background: rgba(23, 92, 211, 0.12);
+  color: var(--color-info);
+}
+
+.status-rejected,
+.status-suspended,
+.status-cancelled,
+.status-failed {
+  background: rgba(180, 35, 24, 0.12);
+  color: var(--color-danger);
+}
+
+.status-expired,
+.status-withdrawn,
+.status-under_review {
+  background: rgba(181, 71, 8, 0.12);
+  color: var(--color-warning);
+}

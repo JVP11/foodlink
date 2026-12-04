@@ -2,37 +2,42 @@
 
 **Surplus food redistribution · PHP · MySQL · Role-based workflows**
 
-A full-stack academic project connecting providers, receivers and administrators through food listings, reservations, collections and moderation workflows.
+FoodLink connects surplus lunch and dinner with organisations and receivers, using provider, receiver and administrator modules. This package is a partial source recovery from a damaged archive, not a release-ready application.
 
-> Partial source publication: the original archive was truncated, and its root public and setup pages were missing. Three original shared PHP modules (database connection, validation and CSRF), diagram sources and ignore rules are published. Full recovered application source and its reconstructed preview remain in the prepared distribution. This repository cannot yet be run as the original application.
+![Reconstructed preview, not a live dashboard](docs/media/recovery-preview.png)
 
-## System architecture
+## Recovered engineering modules
+| Domain | Code |
+|---|---|
+| Provider | Listings, requests, reports and bidding |
+| Receiver | Food browsing, reservations, collections and request bids |
+| Administrator | Verification, moderation, safety, subscription, reports and audit logs |
+| Application core | PDO, authentication, CSRF, validation, listings, reservations, notifications |
+| Database | MySQL schema and four migration scripts |
 
-```mermaid
-flowchart TD
-    P[Provider] --> UI[Role-based PHP interface]
-    R[Receiver] --> UI
-    A[Administrator] --> UI
-    UI --> H[Action handlers]
-    H --> V[Authentication / CSRF / validation]
-    V --> B[Reservation and listing services]
-    B --> DB[(MySQL via PDO)]
+## Architecture
+![Source-derived architecture](docs/media/architecture.svg)
+
+## Reservation workflow
+![Source-derived reservation flow](docs/media/reservation-flow.svg)
+
+## Local recovery preview
+```bash
+php -S 127.0.0.1:8080
 ```
+Open `http://127.0.0.1:8080/recovery-preview.php`. This read-only page does not need a database. Do not expose the development server publicly.
 
-## Recovered modules
+## Full application prerequisites
+PHP 8+, PDO MySQL and MySQL/MariaDB; restore the missing original public and setup pages first. Import `database/foodlink.sql` into a disposable database and review migration compatibility. Copy `config/config.example.php` to `config/config.php` and configure local credentials; never commit the populated file. See the original [deployment notes](docs/DEPLOYMENT.md).
 
-| Domain | Scope |
-| --- | --- |
-| Provider | Listings, requests, reports, bidding |
-| Receiver | Browsing, reservations, collections, request bids |
-| Administrator | Verification, moderation, subscriptions and audit logs |
-| Application core | PDO, authentication, CSRF, validation and notifications |
-| Database | MySQL schema and migration scripts |
+## Validation
+PHP lint was run on all recovered PHP files and the reconstruction. No syntax errors were found. The database-backed application was not executed: the archive is incomplete and the current environment lacks the MySQL driver/server. The original test plan is retained as historical documentation, not a fresh verification.
 
-## Validation and limitations
+## Documentation
+- [Recovery and omissions](docs/RECOVERY.md)
+- [Database](docs/DATABASE.md)
+- [Security](docs/SECURITY.md)
+- [Historical test plan](docs/TEST_PLAN.md)
+- [Food safety](docs/FOOD_SAFETY.md)
 
-202 intact archive entries were recovered, including directories. 81 PHP files passed local syntax checks. The original database-backed application was not executed because of missing pages and runtime prerequisites. A reconstructed read-only preview is not a live dashboard.
-
-Live credentials, populated dumps and uploaded user data were excluded from the prepared distribution. Review image rights and source sensitivity before full public upload. Do not deploy this recovery as a complete application.
-
-[Engineering portfolio](https://github.com/JVP11)
+Review all credentials, image rights and licensing before public release. No live user data or production database dump is distributed.
